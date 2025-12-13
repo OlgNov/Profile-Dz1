@@ -318,6 +318,8 @@
             width: 1px;
             background: rgba(255, 255, 255, 0.1);
             transform: translateX(-50%);
+            transform-origin: top;
+            animation: drawLine 1.5s ease-out forwards;
         }
 
         .program-item {
@@ -326,6 +328,14 @@
             align-items: center;
             margin-bottom: 50px;
             position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .program-item.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .program-time {
@@ -335,6 +345,7 @@
             font-family: var(--font-serif);
             font-size: 1.5rem;
             color: var(--accent-gold);
+            transition: color 0.3s ease;
         }
 
         .program-desc {
@@ -363,6 +374,26 @@
             border-radius: 50%;
             transform: translateX(-50%);
             z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .program-item:hover .program-dot {
+            transform: translateX(-50%) scale(1.5);
+            background: var(--accent-gold);
+            box-shadow: 0 0 15px rgba(197, 160, 89, 0.5);
+        }
+
+        .program-item:hover .program-time {
+            color: var(--accent-gold-hover);
+        }
+
+        @keyframes drawLine {
+            from {
+                transform: translateX(-50%) scaleY(0);
+            }
+            to {
+                transform: translateX(-50%) scaleY(1);
+            }
         }
 
         /* --- POETS SECTION --- */
@@ -608,7 +639,7 @@
 
             .program-dot {
                 left: 20px;
-        }
+            }
 
             .poet-img img {
                 width: 100%;
@@ -618,6 +649,75 @@
             }
     </style>
 </head>
+<body>
+    <script>
+        // Анимация элементов при прокрутке
+        document.addEventListener('DOMContentLoaded', function() {
+            const programItems = document.querySelectorAll('.program-item');
+            const poetCards = document.querySelectorAll('.poet-card');
+            const ticketCards = document.querySelectorAll('.ticket-card');
+
+            // Функция для проверки видимости элемента
+            function isElementInViewport(el) {
+                const rect = el.getBoundingClientRect();
+                return (
+                    rect.top <= (window.innerHeight || document.documentElement.clientHeight) &&
+                    rect.bottom >= 0
+                );
+            }
+
+            // Функция для анимации элементов
+            function animateOnScroll() {
+                // Анимация элементов программы
+                programItems.forEach((item, index) => {
+                    if (isElementInViewport(item)) {
+                        item.classList.add('visible');
+                    }
+                });
+
+                // Анимация карточек поэтов с задержкой
+                poetCards.forEach((card, index) => {
+                    if (isElementInViewport(card)) {
+                        card.style.animation = `fadeInUp 0.6s ease-out ${index * 0.1}s forwards`;
+                    }
+                });
+
+                // Анимация карточек билетов
+                ticketCards.forEach((card, index) => {
+                    if (isElementInViewport(card)) {
+                        card.style.animation = `fadeInUp 0.6s ease-out ${index * 0.1}s forwards`;
+                    }
+                });
+            }
+
+            // Добавляем анимацию для карточек
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeInUp {
+                    from {
+                        opacity: 0;
+                        transform: translateY(30px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+
+                .poet-card, .ticket-card {
+                    opacity: 0;
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Запускаем анимацию при загрузке и прокрутке
+            window.addEventListener('scroll', animateOnScroll);
+            window.addEventListener('load', animateOnScroll);
+
+            // Первоначальный запуск
+            animateOnScroll();
+        });
+    </script>
 <body>
 
     <!-- Header / Navigation -->
