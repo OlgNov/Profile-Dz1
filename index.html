@@ -198,7 +198,7 @@
             justify-content: center;
             text-align: center;
             position: relative;
-            background: radial-gradient(circle at center, #252830 0%, #121214 100%);
+            background: linear-gradient(rgba(18, 18, 20, 0.6), rgba(18, 18, 20, 0.6)), url('generated-image.png') no-repeat center/cover;
             overflow: hidden;
         }
 
@@ -278,9 +278,10 @@
             border: 1px solid rgba(197, 160, 89, 0.2);
         }
         
-        .about-visual i {
-            font-size: 5rem;
-            color: rgba(255, 255, 255, 0.05);
+        .about-visual img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
         }
 
         .quote-box {
@@ -394,9 +395,18 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2rem;
-            color: var(--text-muted);
+            overflow: visible;
             font-family: var(--font-serif);
+        }
+
+        .poet-img img {
+            transition: transform 0.3s ease;
+        }
+
+        .poet-img img:hover {
+            transform: scale(4);
+            z-index: 10;
+            position: relative;
         }
 
         .poet-card h3 {
@@ -647,7 +657,7 @@
                     <p>В программе вечера — выступления лучших современных поэтов под аккомпанемент рояля и виолончели. Камерная обстановка, приглушенный свет и слова, которые попадают точно в сердце.</p>
                 </div>
                 <div class="about-visual">
-                    <i class="fa-solid fa-feather-pointed"></i>
+                    <img src="generated-image1.png" alt="Изображение секции О событии">
                     <div class="quote-box">
                         "Поэзия — это когда чувство находит свою мысль, а мысль находит слова."
                         <cite>— Роберт Фрост</cite>
